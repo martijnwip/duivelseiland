@@ -12,7 +12,7 @@ import { HomeAfval, HomeAfvalSkeleton } from '@/components/afval/HomeAfval';
 import { HomeGeluid } from '@/components/geluid/HomeGeluid';
 import { HomeGeschiedenis } from '@/components/geschiedenis/HomeGeschiedenis';
 import { HomeBuurtborrel } from '@/components/buurtborrel/HomeBuurtborrel';
-import { HomeKledingInzamelen } from '@/components/kleding-inzamelen/HomeKledingInzamelen';
+import { HomeKledingBalk, HomeKledingInzamelen } from '@/components/kleding-inzamelen/HomeKledingInzamelen';
 import { hasRichTextContent } from '@/lib/richtext';
 
 const HOMEPAGE_SLIDESHOW_SLUG = 'homepage-hero';
@@ -104,6 +104,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main>
+      {/* Tijdelijk, tot 1 april 2027: verdwijnt vanzelf zonder komend inzamelmoment. */}
+      <HomeKledingBalk locale={locale as 'nl' | 'en'} />
       <HeroSlideshow
         slides={slides}
         labels={{
