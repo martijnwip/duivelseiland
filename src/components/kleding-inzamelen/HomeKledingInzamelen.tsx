@@ -1,8 +1,40 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { localizedHref } from '@/i18n/localizedHref';
-import { PAD, datumTekst, isAfgelopen, komendeMomenten, tijdTekst } from '@/lib/kleding-inzamelen';
+import { PAD, datumTekst, isAfgelopen, komendeMomenten, korteDatum, tijdTekst } from '@/lib/kleding-inzamelen';
 import { Icon } from './icons';
+
+/**
+ * Smalle balk boven de slideshow, meteen zichtbaar zonder scrollen: de vraag, het eerstvolgende
+ * inzamelmoment en een link naar /kleding-inzamelen. Zelfde voorwaarden als het blok hieronder.
+ */
+export async function HomeKledingBalk({ locale }: { locale: 'nl' | 'en' }) {
+  if (isAfgelopen()) return null;
+  const [volgende] = await komendeMomenten(locale, 1);
+  if (!volgende) return null;
+  const t = await getTranslations({ locale, namespace: 'home.kledingInzamelen' });
+
+  return (
+    <Link
+      href={localizedHref(locale, PAD)}
+      className="group block bg-primary text-on-primary no-underline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-on-primary"
+    >
+      <span className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5">
+        <Icon name="jas" className="size-6 flex-none" />
+        <span className="font-semibold">{t('balk')}</span>
+        <span className="opacity-90">
+          · {korteDatum(volgende.date, locale)}, {tijdTekst(volgende, locale)}
+        </span>
+        <span className="ml-auto inline-flex items-center gap-1.5 font-medium underline-offset-3 group-hover:underline">
+          {t('cta')}
+          <svg width="14" height="14" viewBox="0 0 15 15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <path d="M2 7.5h10M8 3.5l4 4-4 4" />
+          </svg>
+        </span>
+      </span>
+    </Link>
+  );
+}
 
 /**
  * Tijdelijk homepageblok zolang de winteropvang open is (tot 1 april 2027): het eerstvolgende
