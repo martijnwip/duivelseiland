@@ -442,6 +442,17 @@ Code: `scripts/taalcheck.ts`.
 
 Deelafbeelding (WhatsApp, sociale media): `opengraph-image.tsx` naast de pagina maakt per taal Mimi's paspoort met stempel (1200×630, gebouwd met `next/og`, foto via `sharp` klein ingebed zodat de PNG onder de ~600 kB van WhatsApp blijft). `metadataBase` komt uit `NEXT_PUBLIC_SERVER_URL`, anders wijst de link naar localhost. De middleware slaat `opengraph-image` over, zodat `/nl/.../opengraph-image-…` direct een plaatje geeft en niet eerst doorverwijst (WhatsApp volgt dat niet altijd). Na een tekstwijziging in `pages.mascotte` verandert het plaatje vanzelf mee; WhatsApp bewaart oude voorbeelden wel een tijd.
 
+## Kleding inzamelen
+
+`/kleding-inzamelen` (in beide talen dezelfde slug) vraagt warme mannenkleding voor de winteropvang aan de Pieter de Hoochstraat 78. Je brengt de kleding naar de Oud-Katholieke kerk aan de Ruysdaelstraat. De teksten staan in `messages/*.json` onder `pages.kledingInzamelen`. Op de pagina staan alleen namen van organisaties, geen namen van personen. Wie de kleding wil laten ophalen of een bedrijf kent dat wil helpen, gaat via `/contact`.
+
+- **Inzamelmomenten komen uit de Agenda.** Een inzamelmoment is een gewoon agenda-item met als knoplink (`ctaUrl`) `/kleding-inzamelen`. Zet de tijd ("10:30–12:00") in de eerste programmaregel. De pagina en het homepageblok tonen de gepubliceerde momenten vanaf nu; een moment blijft na de begintijd nog 4 uur staan. Een nieuwe week toevoegen = in `/admin` een agenda-item dupliceren en de datum aanpassen.
+- **Interne knoplinks** (`ctaUrl` die met `/` begint) krijgen op de agenda-pagina de taal erbij en openen niet in een nieuw venster.
+- **Homepage:** `HomeKledingInzamelen` staat direct onder de intro, zolang er een komend moment is en tot 1 april 2027 (`EINDE`). Daarna zegt de pagina dat de inzameling is afgelopen.
+- De eerste twee momenten (3 en 5 december 2026) zet je met `bun run seed:agenda-kleding-inzamelen` (`:prod` voor productie). Ze komen binnen als concept; daarna publiceren in `/admin`.
+
+Code: `src/lib/kleding-inzamelen.ts`, `src/components/kleding-inzamelen/`.
+
 ## In memoriam
 
 `/in-memoriam/<slug>` is een herdenkingspagina voor een buur die er niet meer is (de eerste: `/in-memoriam/kees-kroon`). De collectie `in-memoriam` beheert alleen de admin (zoals Interviews): naam, ondertitel, sterfdatum, hoofdfoto met onderschrift, een citaat dat groot op de pagina staat, de tekst, een bronregel en een album *Foto's*. Er is geen overzichtspagina; een link in menu of footer zet je in Site-instellingen.
