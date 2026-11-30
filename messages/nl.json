@@ -69,6 +69,13 @@
       "statsCta": "Alle cijfers en kaarten",
       "statsCtaContext": "over afval in Duivelseiland"
     },
+    "kledingInzamelen": {
+      "eyebrow": "Doe je mee?",
+      "title": "Warme kleding voor de nachtopvang",
+      "text": "Deze winter slapen 100 dakloze mannen in de oude school aan de Pieter de Hoochstraat. Breng warme kleding naar de Oud-Katholieke kerk.",
+      "volgende": "Eerstvolgende inzameling",
+      "cta": "Wat is er nodig?"
+    },
     "geluid": {
       "eyebrow": "Rekening houden met elkaar",
       "title": "Geluid & lawaai",
@@ -153,6 +160,76 @@
         "nav": "Straten",
         "contents": "Straten",
         "chapterOf": "{n} van {total}"
+      }
+    },
+    "kledingInzamelen": {
+      "heading": "Warme kleding voor de nachtopvang",
+      "metaDescription": "Breng warme mannenkleding naar de Oud-Katholieke kerk aan de Ruysdaelstraat: jassen, schoenen, handschoenen, mutsen, sokken en ondergoed voor de nachtopvang in de Pieter de Hoochstraat.",
+      "eyebrow": "Kleding inzamelen",
+      "delen": "Deel deze pagina",
+      "gekopieerd": "Link gekopieerd",
+      "lead": "In de oude school aan de Pieter de Hoochstraat 78 is deze winter een nachtopvang voor 100 dakloze mannen, de meesten met medische problemen. Ze hebben warme kleding nodig. Het buurtoverleg zamelt die in bij de Oud-Katholieke kerk.",
+      "opvang": "De opvang is van HVO-Querido en is 's nachts open tot 1 april 2027, de koudste maanden. Meer over de opvang staat in <link>de brief van de gemeente</link>.",
+      "factText": "mannen slapen deze winter in de nachtopvang, om de hoek",
+      "wanneer": {
+        "eyebrow": "Wanneer en waar",
+        "title": "Breng het naar de kerk",
+        "geenMomenten": "De volgende inzameltijden staan hier zodra ze bekend zijn. Kijk ook in de agenda.",
+        "afgelopen": "De nachtopvang is gesloten en de inzameling is afgelopen. Dank je wel aan iedereen die iets bracht!",
+        "wekelijks": "Het buurtoverleg kijkt eerst hoe het loopt en herhaalt de inzameling misschien elke week. Nieuwe tijden staan hier en in de agenda."
+      },
+      "waar": {
+        "kaartLabel": "Kaartje van de buurt met de Oud-Katholieke kerk aan de Ruysdaelstraat",
+        "kaartNaam": "Kerk",
+        "naam": "Oud-Katholieke kerk",
+        "adres": "Ruysdaelstraat 39",
+        "ophalen": "De opvang haalt de kleding zelf op bij de kerk."
+      },
+      "nodig": {
+        "eyebrow": "Wat is nodig",
+        "title": "Warme mannenkleding",
+        "intro": "Kijk in je kast wat je kunt missen.",
+        "items": {
+          "jassen": "Warme jassen",
+          "schoenen": "Schoenen",
+          "handschoenen": "Handschoenen",
+          "mutsen": "Mutsen",
+          "sokken": "Sokken",
+          "ondergoed": "Ondergoed"
+        },
+        "ookWelkom": "<b>Ook welkom:</b> shampoo en douchegel.",
+        "voorwaarden": "Alles moet <b>schoon (gewassen) en draagbaar</b> zijn. Het gaat om kleding voor mannen."
+      },
+      "hulp": {
+        "eyebrow": "Meer doen",
+        "title": "Zo kun je ook helpen",
+        "ophalen": {
+          "title": "Kun je niet zelf brengen?",
+          "text": "Laat het de redactie weten. We zoeken iemand die het bij je ophaalt.",
+          "knop": "Vraag om ophalen"
+        },
+        "bedrijf": {
+          "title": "Werk je in kleding of verzorging?",
+          "text": "Sokken, ondergoed, shampoo en douchegel zijn hard nodig. Werk je in die branche, of ken je een winkel of bedrijf dat wil helpen? Laat het weten.",
+          "knop": "Neem contact op"
+        }
+      },
+      "dank": {
+        "eyebrow": "Dank je wel",
+        "title": "Samen voor de buren in de opvang",
+        "items": {
+          "buurtoverleg": "<b>Het buurtoverleg Joh. Vermeerbuurt/Duivelseiland</b>, dat de inzameling organiseert.",
+          "kerk": "<b>De Oud-Katholieke kerk</b>, die ruimte geeft om de kleding in te zamelen.",
+          "opvang": "<b>HVO-Querido</b>, dat de nachtopvang runt en de kleding komt ophalen."
+        }
+      },
+      "og": {
+        "label": "Inzameling",
+        "titel": "Warme kleding gezocht",
+        "voor": "Voor de 100 mannen in de nachtopvang",
+        "waar": "Oud-Katholieke kerk, Ruysdaelstraat 39",
+        "geenMomenten": "Nieuwe inzameltijden volgen",
+        "schoon": "Schoon en draagbaar"
       }
     },
     "mascotte": {

@@ -69,6 +69,13 @@
       "statsCta": "All figures and maps",
       "statsCtaContext": "about waste in Duivelseiland"
     },
+    "kledingInzamelen": {
+      "eyebrow": "Will you help?",
+      "title": "Warm clothes for the night shelter",
+      "text": "This winter, 100 homeless men sleep in the former school on Pieter de Hoochstraat. Bring warm clothes to the Old Catholic church.",
+      "volgende": "Next collection",
+      "cta": "What is needed?"
+    },
     "geluid": {
       "eyebrow": "Being considerate",
       "title": "Noise",
@@ -153,6 +160,76 @@
         "nav": "Streets",
         "contents": "Streets",
         "chapterOf": "{n} of {total}"
+      }
+    },
+    "kledingInzamelen": {
+      "heading": "Warm clothes for the night shelter",
+      "metaDescription": "Bring warm men's clothes to the Old Catholic church on Ruysdaelstraat: coats, shoes, gloves, hats, socks and underwear for the night shelter on Pieter de Hoochstraat.",
+      "eyebrow": "Clothing collection",
+      "delen": "Share this page",
+      "gekopieerd": "Link copied",
+      "lead": "This winter, the former school at Pieter de Hoochstraat 78 is a night shelter for 100 homeless men, most of them with medical problems. They need warm clothes. The neighbourhood council is collecting them at the Old Catholic church.",
+      "opvang": "The shelter is run by HVO-Querido and is open at night until 1 April 2027, the coldest months. You can read more in <link>the letter from the city</link>.",
+      "factText": "men sleep in the night shelter this winter, just around the corner",
+      "wanneer": {
+        "eyebrow": "When and where",
+        "title": "Bring it to the church",
+        "geenMomenten": "The next collection times will appear here as soon as they are known. Also check the calendar.",
+        "afgelopen": "The night shelter has closed and the collection is over. Thank you to everyone who brought something!",
+        "wekelijks": "The neighbourhood council will first see how it goes, and may repeat the collection every week. New times will appear here and in the calendar."
+      },
+      "waar": {
+        "kaartLabel": "Map of the neighbourhood showing the Old Catholic church on Ruysdaelstraat",
+        "kaartNaam": "Church",
+        "naam": "Old Catholic church",
+        "adres": "Ruysdaelstraat 39",
+        "ophalen": "The shelter collects the clothes from the church itself."
+      },
+      "nodig": {
+        "eyebrow": "What is needed",
+        "title": "Warm men's clothing",
+        "intro": "Have a look in your wardrobe for things you can spare.",
+        "items": {
+          "jassen": "Warm coats",
+          "schoenen": "Shoes",
+          "handschoenen": "Gloves",
+          "mutsen": "Hats",
+          "sokken": "Socks",
+          "ondergoed": "Underwear"
+        },
+        "ookWelkom": "<b>Also welcome:</b> shampoo and shower gel.",
+        "voorwaarden": "Everything must be <b>clean (washed) and wearable</b>. The clothes are for men."
+      },
+      "hulp": {
+        "eyebrow": "Do more",
+        "title": "Other ways to help",
+        "ophalen": {
+          "title": "Can't bring it yourself?",
+          "text": "Let the editors know. We'll find someone to pick it up from you.",
+          "knop": "Ask for a pick-up"
+        },
+        "bedrijf": {
+          "title": "Do you work in clothing or personal care?",
+          "text": "Socks, underwear, shampoo and shower gel are badly needed. Do you work in that line of business, or know a shop or company that wants to help? Let us know.",
+          "knop": "Get in touch"
+        }
+      },
+      "dank": {
+        "eyebrow": "Thank you",
+        "title": "Together for our neighbours in the shelter",
+        "items": {
+          "buurtoverleg": "<b>The Joh. Vermeerbuurt/Duivelseiland neighbourhood council</b>, which organises the collection.",
+          "kerk": "<b>The Old Catholic church</b>, which provides the space to collect the clothes.",
+          "opvang": "<b>HVO-Querido</b>, which runs the night shelter and picks up the clothes."
+        }
+      },
+      "og": {
+        "label": "Collection",
+        "titel": "Warm clothes needed",
+        "voor": "For the 100 men in the night shelter",
+        "waar": "Old Catholic church, Ruysdaelstraat 39",
+        "geenMomenten": "New collection times coming soon",
+        "schoon": "Clean and wearable"
       }
     },
     "mascotte": {

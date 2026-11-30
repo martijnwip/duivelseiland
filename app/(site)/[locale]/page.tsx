@@ -12,6 +12,7 @@ import { HomeAfval, HomeAfvalSkeleton } from '@/components/afval/HomeAfval';
 import { HomeGeluid } from '@/components/geluid/HomeGeluid';
 import { HomeGeschiedenis } from '@/components/geschiedenis/HomeGeschiedenis';
 import { HomeBuurtborrel } from '@/components/buurtborrel/HomeBuurtborrel';
+import { HomeKledingInzamelen } from '@/components/kleding-inzamelen/HomeKledingInzamelen';
 import { hasRichTextContent } from '@/lib/richtext';
 
 const HOMEPAGE_SLIDESHOW_SLUG = 'homepage-hero';
@@ -127,6 +128,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         {/* Gegenereerd met `bun run kaart:locatie` (scripts/locatiekaart.ts). */}
         <img src="/kaart/duivelseiland.svg" alt={t('mapAlt')} width={1320} height={960} className="h-auto w-full rounded-md border border-border" />
       </div>
+      {/* Tijdelijk, tot 1 april 2027: verdwijnt vanzelf zonder komend inzamelmoment. */}
+      <HomeKledingInzamelen locale={locale as 'nl' | 'en'} />
       <HomeGeschiedenis locale={locale as 'nl' | 'en'} />
       <HomeStats locale={locale} />
       <HomeDuivelseSchoonmaak locale={locale as 'nl' | 'en'} />

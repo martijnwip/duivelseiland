@@ -38,6 +38,7 @@ const VASTE_PAGINAS = [
   '/geluid/briefje',
   '/buurtborrel',
   '/neighborhood-mascot',
+  '/kleding-inzamelen',
   '/whatsapp',
   '/nieuwsbrief',
   '/buurtpas',

@@ -26,6 +26,8 @@
     "seed:winteropvang:prod": "bun --env-file=.env.production.local run scripts/seed-nieuws-winteropvang.ts",
     "seed:agenda-winteropvang": "bun run scripts/seed-agenda-winteropvang.ts",
     "seed:agenda-winteropvang:prod": "bun --env-file=.env.production.local run scripts/seed-agenda-winteropvang.ts",
+    "seed:agenda-kleding-inzamelen": "bun run scripts/seed-agenda-kleding-inzamelen.ts",
+    "seed:agenda-kleding-inzamelen:prod": "bun --env-file=.env.production.local run scripts/seed-agenda-kleding-inzamelen.ts",
     "foto:vervang":"bun run scripts/vervang-historische-foto.ts",
     "foto:vervang:prod": "bun --env-file=.env.production.local run scripts/vervang-historische-foto.ts",
     "dev:login": "bun run scripts/dev-login.ts",

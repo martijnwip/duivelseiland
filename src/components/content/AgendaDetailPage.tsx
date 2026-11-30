@@ -81,7 +81,10 @@ export async function AgendaDetailPage({
   const hasRichLayout = schedule.length > 0 || Boolean(richFields.intro);
   // Een los WhatsApp-nummer heeft voorrang boven een kant-en-klare link.
   const whatsappHref = buildWhatsAppLink(richFields.whatsappNumber);
-  const ctaHref = whatsappHref ?? richFields.ctaUrl;
+  // Een interne link ("/kleding-inzamelen") krijgt de taal van de pagina erbij.
+  const ctaUrl = richFields.ctaUrl;
+  const ctaIntern = !whatsappHref && Boolean(ctaUrl?.startsWith('/') && !ctaUrl.startsWith('//'));
+  const ctaHref = whatsappHref ?? (ctaIntern && !ctaUrl!.startsWith('/en/') ? localizedHref(locale, ctaUrl!) : ctaUrl);
   const hasCta = Boolean(richFields.ctaLabel && ctaHref);
 
   // Alleen agenda-items die bij een activiteit horen krijgen een aanmeldknop, en alleen zolang je je
@@ -156,8 +159,7 @@ export async function AgendaDetailPage({
       ) : hasCta ? (
         <a
           href={ctaHref!}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...(ctaIntern ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
           className="mt-8 inline-flex rounded-lg bg-primary px-4 py-2 font-medium text-on-primary transition-colors hover:bg-primary-hover"
         >
           {richFields.ctaLabel}
