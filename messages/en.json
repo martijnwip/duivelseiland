@@ -102,6 +102,15 @@
       "pageCta": "All rules and what to do about nuisance",
       "pageCtaContext": "about noise in Duivelseiland"
     },
+    "noodplan": {
+      "eyebrow": "Prepared as a neighbourhood",
+      "title": "Power out? Check on your neighbours",
+      "text": "The government asks everyone to be able to cope for 72 hours without power, water or internet. At home, that means an emergency kit. As a neighbourhood we can do more: know who needs help and who has a radio.",
+      "cta": "Go to the emergency plan",
+      "kaart": "Fill in a fridge card",
+      "portiek": "Flyer for your building",
+      "radio": "{naam}, the emergency broadcaster for Amsterdam. Turn it on when the power goes out."
+    },
     "buurtborrel": {
       "eyebrow": "Together",
       "title": "Neighbourhood drinks",
@@ -2053,6 +2062,169 @@
         "bellen": "Nuisance hotline, 24/7",
         "footer": "Rules, steps and notes for the neighbours",
         "site": "duivelseiland.amsterdam"
+      }
+    },
+    "noodplan": {
+      "heading": "Neighbourhood emergency plan",
+      "metaDescription": "What do you do if the power, water or internet is out for days? An emergency kit, a radio on 88.9\u00a0FM, and checking on your neighbours. With a fridge card and a flyer for your building.",
+      "eyebrow": "Prepared as a neighbourhood",
+      "delen": "Share this page",
+      "gekopieerd": "Link copied",
+      "lead": "The government asks everyone to prepare for 72 hours without power, water or internet. At home, that starts with an emergency kit. But in the first hours, what matters most are the people around you: who lives alone, who can't manage the stairs, and who has a radio?",
+      "factText": "hours you should be able to manage on your own at home, says the government",
+      "thuis": {
+        "eyebrow": "At home",
+        "title": "Three steps from Denk vooruit",
+        "intro": "At the end of 2025 every household received the booklet ‘Prepare for an emergency’. Lost it? Everything is also on denkvooruit.nl, in English too.",
+        "stappen": {
+          "pakket": {
+            "title": "Put together an emergency kit",
+            "text": "Water, food that keeps, a battery radio, a torch, a power bank, cash and your medicines. Enough for 72 hours."
+          },
+          "plan": {
+            "title": "Make an emergency plan",
+            "text": "Agree with your household where you'll meet and who calls whom. Write important numbers down on paper: your phone may run out of battery."
+          },
+          "buren": {
+            "title": "Talk to your neighbours",
+            "text": "Who has what, and who needs help? You can also put an emergency kit together with your neighbours or your building."
+          }
+        },
+        "link": "Go to denkvooruit.nl",
+        "voedselbank": "Short of money? Through the Food Bank, the city hands out Red Cross emergency kits, including an emergency radio and a first-aid kit."
+      },
+      "stroom": {
+        "eyebrow": "When things go wrong",
+        "title": "Power, internet or phone network goes down",
+        "items": {
+          "radio": {
+            "title": "Turn on the radio",
+            "text": "{radio} on {fm} is the emergency broadcaster for Amsterdam (in Dutch). A battery or wind-up radio keeps working when everything else is down."
+          },
+          "nlalert": {
+            "title": "Watch for NL-Alert",
+            "text": "In case of danger you get an NL-Alert on your phone, as long as the network works. Read what to do and tell your neighbours."
+          },
+          "geen112": {
+            "title": "112 not working?",
+            "text": "Try another phone. If that fails, go to a police station, fire station or the hospital, or speak to a police officer in the street.",
+            "link": "More from the Dutch government"
+          },
+          "binnen": {
+            "title": "Stay inside and stay calm",
+            "text": "Avoid candles if you can: a torch is safer. Keep the fridge and freezer closed so food stays cold for longer."
+          }
+        },
+        "politie": "No emergency, but you need the police: <tel>{telefoon}</tel>."
+      },
+      "buren": {
+        "eyebrow": "In the street",
+        "title": "Check on your neighbours",
+        "intro": "In a long outage, help won't come straight away. The person living closest is you. Ring or knock on the door of:",
+        "items": {
+          "ouder": "neighbours who are elderly or live alone",
+          "trap": "neighbours who can't walk well and live upstairs: the lift won't work",
+          "stroom": "neighbours with equipment that needs power, such as oxygen or an electric bed",
+          "medicijn": "neighbours with medicines that need to stay cold",
+          "taal": "neighbours who don't speak Dutch: tell them what was said on the radio",
+          "kinderen": "families with a baby or young children"
+        },
+        "tip": "Ask if they need anything, bring water if you have it, and agree when you'll drop by again.",
+        "privacy": "We don't keep a list of this. If you'd like help, it's best to arrange it yourself with your neighbours or your building, for example with the flyer below."
+      },
+      "printen": {
+        "eyebrow": "On paper",
+        "title": "Print it, because the internet can go down",
+        "kaart": {
+          "title": "Fridge card",
+          "text": "Your GP, pharmacy, medicines, neighbours to call and where to meet. You fill it in on your own device; nothing is sent to the site.",
+          "knop": "Fill in and print the card"
+        },
+        "portiek": {
+          "title": "Flyer for your building",
+          "text": "Hang it in the hallway. Neighbours write down what they have (radio, first aid, power bank) and whether they'd like someone to check on them in an outage. In Dutch and English.",
+          "knop": "View and print the flyer"
+        }
+      },
+      "samen": {
+        "eyebrow": "Together",
+        "title": "What we'd like to organise as a neighbourhood",
+        "items": {
+          "avond": {
+            "title": "A neighbourhood evening",
+            "text": "Talk together about what a long outage would mean for our streets. The Hague made the Buurtcheck for this, with questions and a discussion poster (in Dutch)."
+          },
+          "contact": {
+            "title": "A contact person per street or building",
+            "text": "Someone who is often at home, with a stand-in. They know who would like help and who has what, and keep it on paper."
+          },
+          "ready2help": {
+            "title": "Ready2Help",
+            "text": "Want to help beyond the neighbourhood too? With the Red Cross's Ready2Help you get a message when help is needed."
+          }
+        },
+        "oproep": "Want to think along, organise an evening or be a contact person? Let the editors know.",
+        "knop": "Send a message",
+        "buurtcheck": "Buurtcheck by The Hague",
+        "ready2helpKnop": "Go to Ready2Help"
+      },
+      "gecontroleerd": "Checked on {datum}. In an emergency, always follow the radio and NL-Alert."
+    },
+    "noodplanKaart": {
+      "heading": "Fridge card",
+      "metaDescription": "Fill in your own emergency card for the fridge: GP, pharmacy, medicines, neighbours to call and where to meet. Everything stays on your own device.",
+      "back": "Back to the emergency plan",
+      "intro": "Fill in what matters for your household and print the card. Put it on the fridge or by the door, so everyone at home (and anyone who comes to help) can find it.",
+      "privacy": "What you fill in stays on this device (in your browser) and is not sent to the site. On a shared computer? Click Clear after printing.",
+      "voorbeeld": "Preview",
+      "print": "Print",
+      "wissen": "Clear",
+      "velden": {
+        "huishouden": "Who lives here",
+        "huishoudenPlaceholder": "Names, and who needs extra help",
+        "adres": "Address",
+        "huisarts": "GP (huisarts)",
+        "apotheek": "Pharmacy",
+        "telefoonPlaceholder": "Name and phone number",
+        "medicijnen": "Medicines and aids",
+        "medicijnenPlaceholder": "What, how much, and whether it needs to stay cold",
+        "buur1": "Neighbour to call",
+        "buur2": "Another neighbour",
+        "buurPlaceholder": "Name, house number and phone",
+        "familie": "Family or friend outside the area",
+        "afspraak": "Lost each other? We meet here",
+        "afspraakPlaceholder": "For example: at the church on Ruysdaelstraat"
+      },
+      "kaart": {
+        "titel": "In an emergency",
+        "radio": "Radio",
+        "nood": "Emergency",
+        "politie": "Police, non-emergency",
+        "geen112": "112 not working? Go to a police station, fire station or the hospital.",
+        "leeg": "…"
+      }
+    },
+    "noodplanPortiek": {
+      "heading": "Flyer for your building",
+      "metaDescription": "A flyer for the hallway: neighbours write down who has a radio, first aid or a power bank, and who would like a visit if the power goes out. In Dutch and English.",
+      "back": "Back to the emergency plan",
+      "intro": "Print the flyer (A4) and hang it in the hallway of your building. Neighbours fill it in with a pen. That way you know who has what in an outage, without anything being online.",
+      "print": "Print",
+      "tip": "Only fill in what you want to share: the flyer hangs in the hallway. Replace it once a year and throw the old one away.",
+      "flyer": {
+        "titel": "Power out? We help each other",
+        "intro": "Write down what you have or can do, and whether you'd like a visit during an outage. Only what you want to share.",
+        "kolommen": {
+          "huisnr": "No.",
+          "naam": "Name",
+          "heb": "I have / I can",
+          "bezoek": "Check on me"
+        },
+        "voorbeelden": "For example: battery radio, torch, power bank, first aid, gas stove, extra water, medical job, languages.",
+        "contact": "Contact person for this building",
+        "radio": "Radio",
+        "nood": "Emergency",
+        "meer": "More"
       }
     },
     "geluidBriefje": {

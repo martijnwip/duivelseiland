@@ -102,6 +102,15 @@
       "pageCta": "Alle regels en wat je doet bij overlast",
       "pageCtaContext": "over geluid en lawaai in Duivelseiland"
     },
+    "noodplan": {
+      "eyebrow": "Voorbereid als buurt",
+      "title": "Stroom uit? Kijk bij je buren",
+      "text": "De overheid vraagt iedereen om 72 uur zonder stroom, water of internet te kunnen. Thuis is dat een noodpakket. Als buurt kunnen we nog iets: weten wie er hulp nodig heeft en wie er een radio heeft.",
+      "cta": "Naar het noodplan",
+      "kaart": "Koelkastkaart invullen",
+      "portiek": "Flyer voor je portiek",
+      "radio": "{naam}, de rampenzender voor Amsterdam. Zet hem aan als de stroom uitvalt."
+    },
     "buurtborrel": {
       "eyebrow": "Samen",
       "title": "Buurtborrel",
@@ -1870,6 +1879,169 @@
         "bellen": "Meldpunt Woonoverlast, 24/7",
         "footer": "Regels, stappen en briefjes voor de buren",
         "site": "duivelseiland.amsterdam"
+      }
+    },
+    "noodplan": {
+      "heading": "Noodplan voor de buurt",
+      "metaDescription": "Wat doe je als de stroom, het water of internet dagen uitvalt? Een noodpakket, een radio op 88.9\u00a0FM, en kijken bij je buren. Met een koelkastkaart en een flyer voor je portiek.",
+      "eyebrow": "Voorbereid als buurt",
+      "delen": "Deel deze pagina",
+      "gekopieerd": "Link gekopieerd",
+      "lead": "De overheid vraagt iedereen om zich voor te bereiden op 72 uur zonder stroom, water of internet. Thuis begint dat met een noodpakket. Maar het belangrijkste in de eerste uren zijn de mensen om je heen: wie woont er alleen, wie komt de trap niet af, en wie heeft een radio?",
+      "factText": "uur moet je het thuis zelf kunnen redden, zegt de overheid",
+      "thuis": {
+        "eyebrow": "Thuis",
+        "title": "Drie stappen van Denk vooruit",
+        "intro": "Elk huishouden kreeg eind 2025 het boekje ‘Bereid je voor op een noodsituatie’. Kwijt? Alles staat ook op denkvooruit.nl.",
+        "stappen": {
+          "pakket": {
+            "title": "Maak een noodpakket",
+            "text": "Water, eten dat niet bederft, een radio op batterijen, een zaklamp, een powerbank, contant geld en je medicijnen. Genoeg voor 72 uur."
+          },
+          "plan": {
+            "title": "Maak een noodplan",
+            "text": "Spreek met je huisgenoten af waar je elkaar treft en wie wie belt. Schrijf de belangrijke nummers op papier: je telefoon kan leeg raken."
+          },
+          "buren": {
+            "title": "Praat met je buren",
+            "text": "Wie heeft wat, en wie heeft hulp nodig? Een noodpakket kun je ook samen maken, met je buren of je portiek."
+          }
+        },
+        "link": "Naar denkvooruit.nl",
+        "voedselbank": "Weinig geld? De gemeente geeft via de Voedselbank noodpakketten van het Rode Kruis, met onder andere een noodradio en een EHBO-set."
+      },
+      "stroom": {
+        "eyebrow": "Als het misgaat",
+        "title": "Stroom, internet of telefoon valt uit",
+        "items": {
+          "radio": {
+            "title": "Zet de radio aan",
+            "text": "{radio} op {fm} is de rampenzender voor Amsterdam. Een radio op batterijen of een opwindradio blijft werken als alles uitvalt."
+          },
+          "nlalert": {
+            "title": "Let op NL-Alert",
+            "text": "Bij gevaar krijg je een NL-Alert op je telefoon, zolang het netwerk werkt. Lees wat je moet doen en zeg het tegen je buren."
+          },
+          "geen112": {
+            "title": "112 werkt niet?",
+            "text": "Probeer een ander toestel. Lukt het niet, ga dan naar een politiebureau, brandweerkazerne of het ziekenhuis, of spreek een agent op straat aan.",
+            "link": "Meer bij de Rijksoverheid"
+          },
+          "binnen": {
+            "title": "Blijf binnen en blijf rustig",
+            "text": "Doe kaarsen liever niet aan: een zaklamp is veiliger. Houd de koelkast en vriezer dicht, dan blijft het eten langer koud."
+          }
+        },
+        "politie": "Geen spoed, wel politie nodig: <tel>{telefoon}</tel>."
+      },
+      "buren": {
+        "eyebrow": "In de straat",
+        "title": "Kijk bij je buren",
+        "intro": "Bij een lange storing komt hulp niet meteen. Wie dicht bij je woont, ben jij. Bel aan of klop aan bij:",
+        "items": {
+          "ouder": "buren die oud zijn of alleen wonen",
+          "trap": "buren die slecht ter been zijn en hoog wonen: de lift werkt niet",
+          "stroom": "buren met een apparaat dat stroom nodig heeft, zoals zuurstof of een hoog-laagbed",
+          "medicijn": "buren met medicijnen die koud moeten blijven",
+          "taal": "buren die geen Nederlands spreken: vertel wat er op de radio is gezegd",
+          "kinderen": "gezinnen met een baby of jonge kinderen"
+        },
+        "tip": "Vraag of ze iets nodig hebben, neem water mee als je het hebt, en spreek af wanneer je weer langskomt.",
+        "privacy": "We houden hiervoor geen lijst bij. Wie hulp wil, spreekt dat het beste zelf af met de buren of het portiek, bijvoorbeeld met de flyer hieronder."
+      },
+      "printen": {
+        "eyebrow": "Op papier",
+        "title": "Uitprinten, want internet kan uitvallen",
+        "kaart": {
+          "title": "Koelkastkaart",
+          "text": "Je huisarts, apotheek, medicijnen, buren om te bellen en waar je elkaar treft. Je vult het in op je eigen apparaat; er gaat niets naar de site.",
+          "knop": "Kaart invullen en printen"
+        },
+        "portiek": {
+          "title": "Flyer voor je portiek",
+          "text": "Hang hem in de hal. Buren schrijven er zelf op wat ze hebben (radio, EHBO, powerbank) en of ze een bezoekje willen bij een storing. In het Nederlands en het Engels.",
+          "knop": "Flyer bekijken en printen"
+        }
+      },
+      "samen": {
+        "eyebrow": "Samen",
+        "title": "Wat we als buurt willen organiseren",
+        "items": {
+          "avond": {
+            "title": "Een buurtavond",
+            "text": "Samen bespreken wat een lange storing betekent voor onze straten. Den Haag maakte daarvoor de Buurtcheck, met gespreksvragen en een praatplaat."
+          },
+          "contact": {
+            "title": "Een contactpersoon per straat of portiek",
+            "text": "Iemand die vaak thuis is, met een vervanger. Die weet wie hulp wil en wie wat heeft, en bewaart dat op papier."
+          },
+          "ready2help": {
+            "title": "Ready2Help",
+            "text": "Wil je ook buiten de buurt helpen? Bij Ready2Help van het Rode Kruis krijg je een bericht als er hulp nodig is."
+          }
+        },
+        "oproep": "Wil je meedenken, een avond organiseren of contactpersoon zijn? Laat het de redactie weten.",
+        "knop": "Stuur een bericht",
+        "buurtcheck": "Buurtcheck van Den Haag",
+        "ready2helpKnop": "Naar Ready2Help"
+      },
+      "gecontroleerd": "Gecontroleerd op {datum}. Volg bij een noodsituatie altijd de radio en NL-Alert."
+    },
+    "noodplanKaart": {
+      "heading": "Koelkastkaart",
+      "metaDescription": "Vul je eigen noodkaart in voor op de koelkast: huisarts, apotheek, medicijnen, buren om te bellen en waar je elkaar treft. Alles blijft op je eigen apparaat.",
+      "back": "Terug naar het noodplan",
+      "intro": "Vul in wat voor jouw huishouden belangrijk is en print de kaart. Hang hem op de koelkast of bij de deur, zodat iedereen in huis (en wie je komt helpen) hem kan vinden.",
+      "privacy": "Wat je invult, blijft op dit apparaat (in je browser) en gaat niet naar de site. Op een gedeelde computer? Klik na het printen op Wissen.",
+      "voorbeeld": "Voorbeeld",
+      "print": "Printen",
+      "wissen": "Wissen",
+      "velden": {
+        "huishouden": "Wie wonen hier",
+        "huishoudenPlaceholder": "Namen, en wie extra hulp nodig heeft",
+        "adres": "Adres",
+        "huisarts": "Huisarts",
+        "apotheek": "Apotheek",
+        "telefoonPlaceholder": "Naam en telefoonnummer",
+        "medicijnen": "Medicijnen en hulpmiddelen",
+        "medicijnenPlaceholder": "Wat, hoeveel, en of het koud moet blijven",
+        "buur1": "Buur om te bellen",
+        "buur2": "Nog een buur",
+        "buurPlaceholder": "Naam, huisnummer en telefoon",
+        "familie": "Familie of vriend buiten de buurt",
+        "afspraak": "Kwijt? Hier treffen we elkaar",
+        "afspraakPlaceholder": "Bijvoorbeeld: bij de kerk aan de Ruysdaelstraat"
+      },
+      "kaart": {
+        "titel": "Bij nood",
+        "radio": "Radio",
+        "nood": "Spoed",
+        "politie": "Politie, geen spoed",
+        "geen112": "112 werkt niet? Ga naar een politiebureau, brandweerkazerne of het ziekenhuis.",
+        "leeg": "…"
+      }
+    },
+    "noodplanPortiek": {
+      "heading": "Flyer voor je portiek",
+      "metaDescription": "Een flyer voor in de hal: buren schrijven zelf op wie een radio, EHBO of powerbank heeft en wie een bezoekje wil als de stroom uitvalt. In het Nederlands en het Engels.",
+      "back": "Terug naar het noodplan",
+      "intro": "Print de flyer (A4) en hang hem in de hal van je portiek. Buren vullen hem met de pen in. Zo weet je bij een storing wie wat heeft, zonder dat er iets online staat.",
+      "print": "Printen",
+      "tip": "Vul alleen in wat je wilt delen: de flyer hangt in de hal. Vervang hem eens per jaar, en gooi de oude weg.",
+      "flyer": {
+        "titel": "Stroom uit? We helpen elkaar",
+        "intro": "Schrijf op wat je hebt of kunt, en of je bij een storing graag een bezoekje wilt. Alleen wat je wilt delen.",
+        "kolommen": {
+          "huisnr": "Huisnr.",
+          "naam": "Naam",
+          "heb": "Ik heb / ik kan",
+          "bezoek": "Kom bij mij kijken"
+        },
+        "voorbeelden": "Bijvoorbeeld: radio op batterijen, zaklamp, powerbank, EHBO, gasstel, extra water, zorgberoep, talen.",
+        "contact": "Contactpersoon van dit portiek",
+        "radio": "Radio",
+        "nood": "Spoed",
+        "meer": "Meer"
       }
     },
     "geluidBriefje": {
