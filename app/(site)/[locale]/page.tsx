@@ -12,6 +12,7 @@ import { HomeAfval, HomeAfvalSkeleton } from '@/components/afval/HomeAfval';
 import { HomeGeluid } from '@/components/geluid/HomeGeluid';
 import { HomeGeschiedenis } from '@/components/geschiedenis/HomeGeschiedenis';
 import { HomeBuurtborrel } from '@/components/buurtborrel/HomeBuurtborrel';
+import { HomeNoodplan } from '@/components/noodplan/HomeNoodplan';
 import { HomeKledingBalk, HomeKledingInzamelen } from '@/components/kleding-inzamelen/HomeKledingInzamelen';
 import { hasRichTextContent } from '@/lib/richtext';
 
@@ -141,6 +142,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <HomeAfval locale={locale} />
       </Suspense>
       <HomeGeluid locale={locale} />
+      <HomeNoodplan locale={locale} />
     </main>
   );
 }

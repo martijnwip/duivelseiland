@@ -15,6 +15,7 @@ Dit is een website voor de bewoners van DuivelsEiland. Op deze website komt meer
 - Nieuws
 - Agenda
 - Activiteiten 👉 docs/brief-activiteiten.md
+- Noodplan (voorbereid op stroomuitval e.d.) 👉 `/noodplan`, zie "Noodplan" hieronder
 - Buurtmascotte (Mimi) 👉 `/neighborhood-mascot`, zie "Buurtmascotte" hieronder
 - In memoriam (bv. Kees Kroon, de melkhandelaar) 👉 `/in-memoriam/<slug>`, zie "In memoriam" hieronder
 
@@ -441,6 +442,17 @@ Code: `scripts/taalcheck.ts`.
 `/neighborhood-mascot` (in beide talen dezelfde slug) is een luchtige pagina over Mimi, de kat van Salvatore's pizzeria op de Hobbemakade, die in de buurtapp steeds als "verdwaald kitten" wordt gemeld. Geen CMS: de teksten staan in `messages/*.json` onder `pages.mascotte`, de foto's in `public/mascotte/` (verkleind, als statische import met blur-placeholder). Code: `src/components/mascotte/MascottePage.tsx`. Een link in het menu of de footer zet je in Site-instellingen. Citaten uit de buurtapp staan er zonder namen van buren.
 
 Deelafbeelding (WhatsApp, sociale media): `opengraph-image.tsx` naast de pagina maakt per taal Mimi's paspoort met stempel (1200×630, gebouwd met `next/og`, foto via `sharp` klein ingebed zodat de PNG onder de ~600 kB van WhatsApp blijft). `metadataBase` komt uit `NEXT_PUBLIC_SERVER_URL`, anders wijst de link naar localhost. De middleware slaat `opengraph-image` over, zodat `/nl/.../opengraph-image-…` direct een plaatje geeft en niet eerst doorverwijst (WhatsApp volgt dat niet altijd). Na een tekstwijziging in `pages.mascotte` verandert het plaatje vanzelf mee; WhatsApp bewaart oude voorbeelden wel een tijd.
+
+## Noodplan
+
+`/noodplan` helpt de buurt zich voor te bereiden op een noodsituatie (72 uur zonder stroom, water of internet, zoals de campagne *Denk vooruit* van de overheid vraagt): de drie stappen van Denk vooruit (met een link, geen eigen paklijst), wat je doet als de stroom uitvalt (rampenzender NH Radio 88.9 FM, NL-Alert, 112 werkt niet), bij welke buren je langsgaat en wat de buurt wil organiseren (buurtavond, contactpersoon per straat, Ready2Help). Geen CMS: de teksten staan in `messages/*.json` onder `pages.noodplan`, `pages.noodplanKaart` en `pages.noodplanPortiek`. Op de homepage staat `HomeNoodplan`, onder Geluid.
+
+- **Koelkastkaart** (`/noodplan/kaart`): huisarts, apotheek, medicijnen, buren om te bellen, waar je elkaar treft. Alles blijft in de browser (concept in `localStorage`), net als bij het geluidsbriefje. Lege velden worden lijnen om met de pen in te vullen.
+- **Portiekflyer** (`/noodplan/portiek`): A4 in het Nederlands en het Engels voor in de hal. Buren schrijven zelf op wat ze hebben en of ze een bezoekje willen.
+- **Bewust geen lijst van kwetsbare buren op de site**: gezondheid valt onder de bijzondere persoonsgegevens van de AVG. Een inventarisatie via de buurtpas (alleen voor de admin, printbaar per straat) is een mogelijke fase 2, na een buurtavond.
+- **Gegevens** (radiozender, telefoonnummers, links) staan in `src/lib/noodplan/constants.ts`, met de datum `GECONTROLEERD`. Controleer ze jaarlijks.
+
+Code: `src/components/noodplan/`.
 
 ## Kleding inzamelen
 
