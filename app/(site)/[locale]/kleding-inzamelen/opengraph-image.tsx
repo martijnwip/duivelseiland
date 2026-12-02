@@ -96,6 +96,7 @@ export default async function Image({ params }: { params: { locale: string } | P
   // JPEG: klein genoeg voor WhatsApp (~600 kB), net als src/components/deel/deelKaart.tsx.
   const jpeg = await sharp(Buffer.from(await png.arrayBuffer())).jpeg({ quality: 85, mozjpeg: true }).toBuffer();
   return new Response(new Uint8Array(jpeg), {
-    headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': png.headers.get('Cache-Control') ?? 'public, max-age=0, must-revalidate' },
+    // Niet het "immutable, een jaar" van ImageResponse: de tijden veranderen, dus hooguit een uur bewaren.
+    headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=600' },
   });
 }
