@@ -5,14 +5,15 @@ import config from '@payload-config';
 import { buurtpasAdres } from '@/lib/buurtpas/toegang';
 import { normaliseerEmail } from '@/lib/adresboek';
 import { TELEFOON } from '@/lib/vaklui/constants';
+import { isBuurtAdres } from '@/lib/whatsapp-groepen/adres';
 import { WHATSAPP_GROEPEN, type WhatsappGroep } from '@/lib/whatsapp-groepen/constants';
 import { meldWhatsappAanRedactie } from '@/lib/whatsapp-groepen/mail';
 
 const str = (formData: FormData, key: string) => String(formData.get(key) ?? '').trim();
 
-export type WhatsappVelden = { naam: string; telefoon: string; groepen: string[] };
+export type WhatsappVelden = { naam: string; telefoon: string; straat: string; huisnummer: string; groepen: string[] };
 
-export type WhatsappFoutReden = 'velden' | 'groep' | 'telefoon' | 'akkoord' | 'buurtpas' | 'server';
+export type WhatsappFoutReden = 'velden' | 'groep' | 'telefoon' | 'adres' | 'akkoord' | 'buurtpas' | 'server';
 
 // Bij een fout gaan de ingevulde waarden mee terug: React leegt het formulier na elke actie.
 export type WhatsappFormState =
@@ -23,7 +24,9 @@ export type WhatsappFormState =
 const GELDIG = new Set<string>(WHATSAPP_GROEPEN.map((g) => g.value));
 
 /**
- * Aanmelden voor de WhatsApp-groep(en) (alleen met buurtpas). Het e-mailadres komt uit de buurtpas. Heeft
+ * Aanmelden voor de WhatsApp-groep(en): alleen met buurtpas en een adres in de buurt (tegen spam in de groep).
+ * De redactie voegt het telefoonnummer zelf toe; er gaat geen uitnodigingslink rond die doorgestuurd kan
+ * worden. Het e-mailadres komt uit de buurtpas. Heeft
  * dit adres al een open aanmelding, dan wordt die bijgewerkt in plaats van een tweede (en geen tweede mail).
  */
 export async function submitWhatsapp(_prev: WhatsappFormState, formData: FormData): Promise<WhatsappFormState> {
@@ -32,6 +35,8 @@ export async function submitWhatsapp(_prev: WhatsappFormState, formData: FormDat
   const velden: WhatsappVelden = {
     naam: str(formData, 'naam'),
     telefoon: str(formData, 'telefoon'),
+    straat: str(formData, 'straat'),
+    huisnummer: str(formData, 'huisnummer'),
     groepen: formData.getAll('groepen').map(String),
   };
   const locale: 'nl' | 'en' = formData.get('locale') === 'en' ? 'en' : 'nl';
@@ -43,14 +48,14 @@ export async function submitWhatsapp(_prev: WhatsappFormState, formData: FormDat
   if (!velden.naam || velden.naam.length > 80 || (velden.telefoon && !TELEFOON.test(velden.telefoon))) return fout('velden');
   const groepen = velden.groepen.filter((g): g is WhatsappGroep => GELDIG.has(g));
   if (!groepen.length) return fout('groep');
-  // Alleen de Schoonmaak voegt de redactie met het nummer toe; voor de Buren-app gaat de uitnodiging per mail.
-  if (groepen.includes('schoonmaak') && !velden.telefoon) return fout('telefoon');
+  if (!velden.telefoon) return fout('telefoon');
+  if (velden.huisnummer.length > 20 || !isBuurtAdres(velden.straat, velden.huisnummer)) return fout('adres');
   if (formData.get('akkoord') !== 'on') return fout('akkoord');
 
   try {
     const payload = await getPayload({ config });
     const email = normaliseerEmail(adres.email);
-    const data = { naam: velden.naam, telefoon: velden.telefoon || null, groepen, locale };
+    const data = { naam: velden.naam, telefoon: velden.telefoon, straat: velden.straat, huisnummer: velden.huisnummer, groepen, locale };
 
     const { docs: open } = await payload.find({
       collection: 'whatsapp-aanmeldingen',

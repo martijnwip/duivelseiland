@@ -45,6 +45,7 @@ import * as migration_20261102_161209_vaklui_telefoon_publiek from './20261102_1
 import * as migration_20261108_124658_media_object_key from './20261108_124658_media_object_key';
 import * as migration_20261117_113232_payload_3_93_locales_index from './20261117_113232_payload_3_93_locales_index';
 import * as migration_20261122_102400_in_memoriam from './20261122_102400_in_memoriam';
+import * as migration_20261207_171026_whatsapp_adres from './20261207_171026_whatsapp_adres';
 
 export const migrations = [
   {
@@ -280,6 +281,11 @@ export const migrations = [
   {
     up: migration_20261122_102400_in_memoriam.up,
     down: migration_20261122_102400_in_memoriam.down,
-    name: '20261122_102400_in_memoriam'
+    name: '20261122_102400_in_memoriam',
+  },
+  {
+    up: migration_20261207_171026_whatsapp_adres.up,
+    down: migration_20261207_171026_whatsapp_adres.down,
+    name: '20261207_171026_whatsapp_adres'
   },
 ];

@@ -2355,8 +2355,18 @@
     "whatsapp": {
       "eyebrow": "Neighbourhood",
       "heading": "WhatsApp groups",
-      "metaDescription": "Sign up for the Duivelseiland WhatsApp groups. The editors will send you an invitation.",
-      "intro": "Want to join the neighbourhood WhatsApp group, or the clean-up group? After a quick check by the editors you'll get an invitation to the Buren-app by email. For the clean-up group, also leave your phone number; the editors use it to add you.",
+      "metaDescription": "Sign up for the Duivelseiland WhatsApp groups. The editors will add you.",
+      "intro": "Do you live on Duivelseiland and want to join the neighbourhood WhatsApp group, or the clean-up group? Sign up below with your address and phone number. The editors will look at your request and add you.",
+      "afspraken": {
+        "heading": "About the Buren-app",
+        "intro": "The Buren-app is the WhatsApp group for neighbours living around Roelof Hartstraat and Hobbemakade, also known as Duivelseiland. It is there to stay connected, help each other when needed, and share important news or information, especially in case of emergencies. A few simple guidelines:",
+        "regels": [
+          "Please keep posts relevant to the neighbourhood and avoid spam.",
+          "Please respect everyone's privacy and be mindful when sharing personal information. Only share what's necessary, for example when trying to return a misdelivered package.",
+          "If you've just joined, please introduce yourself!"
+        ],
+        "hulp": "Could you use some help, or can you help a neighbour out? Just let the group know."
+      },
       "groepen": {
         "buurt": {
           "naam": "Buren-app Duivelseiland (neighbourhood group)",
@@ -2371,17 +2381,22 @@
         "groepen": "Which group?",
         "groepenHint": "Choose one or both groups.",
         "naam": "Your name",
+        "straat": "Your street",
+        "straatKies": "Choose your street",
+        "huisnummer": "House number",
+        "adresHint": "The groups are for residents of Duivelseiland only. Only the editors see your address.",
         "telefoon": "Your phone number (WhatsApp)",
-        "telefoonHint": "Only needed for the Duivelse Schoonmaak, and only for the editors. Once you've been added, we delete the number from the site.",
-        "akkoord": "I agree that the editors invite me, or add me to the group with this number. Other members of the group will see my number.",
+        "telefoonHint": "The editors use this number to add you. Only they can see it; once you have been added, we delete it from the site.",
+        "akkoord": "I will follow the group guidelines. I agree that the editors add me to the group with this number; other members of the group will see my number.",
         "submit": "Sign up",
         "submitting": "Sending…",
-        "success": "Thanks! The editors will look at your request as soon as possible. For the Buren-app you'll then get an invitation by email; the editors will add you to the Duivelse Schoonmaak group.",
+        "success": "Thanks! The editors will look at your request as soon as possible and then add you to the group.",
         "error": {
           "velden": "Please check your name and phone number.",
           "groep": "Choose at least one group.",
-          "telefoon": "Please enter your phone number: the editors need it to add you to the Duivelse Schoonmaak group.",
-          "akkoord": "Please agree to being added to the group.",
+          "telefoon": "Please enter your phone number: the editors need it to add you to the group.",
+          "adres": "This address is not on Duivelseiland. Choose your street and enter your house number (for example 12 or 12-H).",
+          "akkoord": "Please confirm that you will follow the guidelines and that the editors may add you.",
           "buurtpas": "Your neighbourhood pass is no longer valid. Request a new one and try again.",
           "server": "Something went wrong. Please try again later."
         }
@@ -2391,7 +2406,7 @@
       },
       "footer": {
         "title": "WhatsApp",
-        "text": "Join the neighbourhood group or the Duivelse Schoonmaak clean-up group. Sign up and the editors will invite you.",
+        "text": "Join the neighbourhood group or the Duivelse Schoonmaak clean-up group. Sign up and the editors will add you.",
         "link": "Sign up for a group"
       }
     },
@@ -2705,7 +2720,7 @@
     "whatsapp": {
       "eyebrow": "WhatsApp",
       "title": "Neighbourhood WhatsApp groups",
-      "intro": "In the Buren-app Duivelseiland, neighbours share announcements, questions and tips. In the Duivelse Schoonmaak group, neighbours arrange to pick up litter together. Sign up and the editors will invite you.",
+      "intro": "In the Buren-app Duivelseiland, neighbours share announcements, questions and tips. In the Duivelse Schoonmaak group, neighbours arrange to pick up litter together. Sign up and the editors will add you.",
       "knop": "Sign up for a WhatsApp group"
     }
   },
