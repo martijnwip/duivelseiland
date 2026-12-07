@@ -1,12 +1,16 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState } from 'react';
 import { submitWhatsapp, type WhatsappFormState, type WhatsappFoutReden } from './actions';
 import { Honeypot } from '../activiteiten/Honeypot';
 import { buttonCls, hintCls, inputCls, labelCls } from '../activiteiten/styles';
 
 export type WhatsappFormStrings = {
   naam: string;
+  straat: string;
+  straatKies: string;
+  huisnummer: string;
+  adresHint: string;
   telefoon: string;
   telefoonHint: string;
   groepen: string;
@@ -20,26 +24,20 @@ export type WhatsappFormStrings = {
 
 const initialState: WhatsappFormState = { status: 'idle' };
 
-/** Formulier op /whatsapp (alleen met buurtpas). */
+/** Formulier op /whatsapp (alleen met buurtpas). Alleen een adres in de buurt komt erdoor (zie actions.ts). */
 export function WhatsappForm({
   locale,
   groepen,
+  straten,
   strings,
 }: {
   locale: string;
   groepen: { value: string; naam: string; uitleg: string }[];
+  straten: string[];
   strings: WhatsappFormStrings;
 }) {
   const [state, formAction, pending] = useActionState(submitWhatsapp, initialState);
   const vorige = state.status === 'error' ? state.velden : undefined;
-  // Het nummer is alleen nodig voor de Schoonmaak; voor de Buren-app gaat de uitnodiging per mail.
-  // Na een actie zet React de vinkjes terug op `vorige`; het telefoonveld volgt dan mee.
-  const [metSchoonmaak, setSchoonmaak] = useState(false);
-  const [gezienState, setGezienState] = useState(state);
-  if (state !== gezienState) {
-    setGezienState(state);
-    setSchoonmaak(Boolean(vorige?.groepen.includes('schoonmaak')));
-  }
 
   if (state.status === 'success') {
     return (
@@ -66,7 +64,6 @@ export function WhatsappForm({
                 name="groepen"
                 value={g.value}
                 defaultChecked={vorige ? vorige.groepen.includes(g.value) : g.value === 'buurt'}
-                onChange={g.value === 'schoonmaak' ? (e) => setSchoonmaak(e.currentTarget.checked) : undefined}
                 className="mt-1 size-4 accent-primary"
               />
               <span>
@@ -85,7 +82,52 @@ export function WhatsappForm({
         <input id="whatsapp-naam" name="naam" required maxLength={80} autoComplete="name" defaultValue={vorige?.naam} className={inputCls} />
       </div>
 
-      <div hidden={!metSchoonmaak}>
+      <div>
+        <div className="flex gap-3">
+          <div className="min-w-0 flex-[3]">
+            <label htmlFor="whatsapp-straat" className={labelCls}>
+              {strings.straat}
+            </label>
+            <select
+              id="whatsapp-straat"
+              name="straat"
+              required
+              defaultValue={vorige?.straat ?? ''}
+              aria-describedby="whatsapp-adres-hint"
+              className={inputCls}
+            >
+              <option value="" disabled>
+                {strings.straatKies}
+              </option>
+              {straten.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="min-w-0 flex-[2]">
+            <label htmlFor="whatsapp-huisnummer" className={labelCls}>
+              {strings.huisnummer}
+            </label>
+            <input
+              id="whatsapp-huisnummer"
+              name="huisnummer"
+              required
+              maxLength={20}
+              autoComplete="address-line2"
+              defaultValue={vorige?.huisnummer}
+              aria-describedby="whatsapp-adres-hint"
+              className={inputCls}
+            />
+          </div>
+        </div>
+        <p id="whatsapp-adres-hint" className={hintCls}>
+          {strings.adresHint}
+        </p>
+      </div>
+
+      <div>
         <label htmlFor="whatsapp-telefoon" className={labelCls}>
           {strings.telefoon}
         </label>
@@ -93,8 +135,7 @@ export function WhatsappForm({
           id="whatsapp-telefoon"
           name="telefoon"
           type="tel"
-          required={metSchoonmaak}
-          disabled={!metSchoonmaak}
+          required
           maxLength={20}
           autoComplete="tel"
           defaultValue={vorige?.telefoon}

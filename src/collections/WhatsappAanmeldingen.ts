@@ -2,8 +2,8 @@ import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload';
 import { isRedacteurOrAdmin } from '../access/isAdmin';
 import { adresboekHooks } from '../lib/adresboek';
 import { TELEFOON } from '../lib/vaklui/constants';
+import { BUURT_STRATEN } from '../lib/whatsapp-groepen/adres';
 import { WHATSAPP_GROEPEN, WHATSAPP_STATUS } from '../lib/whatsapp-groepen/constants';
-import { uitnodigenEndpoint } from '../lib/whatsapp-groepen/uitnodigen';
 
 // De aanmelder heeft een buurtpas, dus het adres is al bevestigd.
 const adresboek = adresboekHooks<{ email?: string | null }>(
@@ -20,9 +20,9 @@ const wisNummerNaToevoegen: CollectionBeforeChangeHook = ({ data, originalDoc })
 };
 
 /**
- * Aanmeldingen voor de WhatsApp-groepen van de buurt, via /whatsapp (alleen met buurtpas). Voor de Buren-app
- * mailt de redactie de uitnodigingslink (knop "Uitnodiging sturen"); voor de Schoonmaak voegt ze het nummer
- * met de hand toe en zet de aanmelding op "Toegevoegd". Het nummer wordt dan gewist.
+ * Aanmeldingen voor de WhatsApp-groepen van de buurt, via /whatsapp (alleen met buurtpas en een adres in de
+ * buurt). Er gaat geen uitnodigingslink rond: de redactie voegt het nummer met de hand toe en zet de aanmelding
+ * op "Toegevoegd". Het nummer wordt dan gewist.
  */
 export const WhatsappAanmeldingen: CollectionConfig = {
   slug: 'whatsapp-aanmeldingen',
@@ -31,14 +31,9 @@ export const WhatsappAanmeldingen: CollectionConfig = {
   admin: {
     useAsTitle: 'naam',
     group: 'Buurt',
-    defaultColumns: ['naam', 'groepen', 'telefoon', 'status', 'createdAt'],
+    defaultColumns: ['naam', 'groepen', 'straat', 'telefoon', 'status', 'createdAt'],
     description:
-      'Buren die in een WhatsApp-groep willen. Buren-app: klik op "Uitnodiging sturen" (de aanvrager krijgt de link per mail). Duivelse Schoonmaak: voeg het nummer toe in WhatsApp en zet de status op "Toegevoegd". Het telefoonnummer wordt dan gewist.',
-    components: {
-      edit: {
-        beforeDocumentControls: ['/components/admin/WhatsappUitnodigenKnop#default'],
-      },
-    },
+      'Buren die in een WhatsApp-groep willen. Het adres ligt in de buurt (dat controleert het formulier); twijfel je, vraag dan een buur of de naam klopt. Voeg het nummer toe in WhatsApp en zet de status op "Toegevoegd". Het telefoonnummer wordt dan gewist.',
   },
   defaultSort: '-createdAt',
   access: {
@@ -48,7 +43,6 @@ export const WhatsappAanmeldingen: CollectionConfig = {
     update: isRedacteurOrAdmin,
     delete: isRedacteurOrAdmin,
   },
-  endpoints: [uitnodigenEndpoint],
   hooks: {
     beforeChange: [wisNummerNaToevoegen],
     afterChange: [adresboek.afterChange],
@@ -60,11 +54,23 @@ export const WhatsappAanmeldingen: CollectionConfig = {
       name: 'telefoon',
       type: 'text',
       admin: { description: 'Wordt gewist zodra de status op "Toegevoegd" gaat.' },
-      validate: (value: string | null | undefined, { data }: { data: { status?: string; groepen?: string[] } }) =>
-        // Verplicht voor de Schoonmaak (die voegt de redactie met het nummer toe); de Buren-app gaat met de uitnodigingslink.
-        data?.status === 'toegevoegd' ||
-        (value ? TELEFOON.test(value) : !data?.groepen?.includes('schoonmaak')) ||
-        'Vul een geldig telefoonnummer in (verplicht voor de Duivelse Schoonmaak).',
+      validate: (value: string | null | undefined, { data }: { data: { status?: string } }) =>
+        // De redactie voegt iedereen met het nummer toe; daarna gaat het weg.
+        data?.status === 'toegevoegd' || (value ? TELEFOON.test(value) : false) || 'Vul een geldig telefoonnummer in.',
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'straat',
+          type: 'text',
+          // Niet verplicht: aanmeldingen van vóór december 2026 hebben geen adres. Het formulier vraagt het altijd.
+          validate: (value: string | null | undefined) =>
+            !value || BUURT_STRATEN.includes(value) || `Kies een straat in de buurt: ${BUURT_STRATEN.join(', ')}.`,
+          admin: { width: '60%' },
+        },
+        { name: 'huisnummer', type: 'text', maxLength: 20, admin: { width: '40%' } },
+      ],
     },
     {
       name: 'groepen',
@@ -83,12 +89,6 @@ export const WhatsappAanmeldingen: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     { name: 'toegevoegdOp', type: 'date', admin: { readOnly: true, position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } } },
-    {
-      name: 'uitgenodigdOp',
-      label: 'Uitnodiging Buren-app gemaild op',
-      type: 'date',
-      admin: { readOnly: true, position: 'sidebar', date: { pickerAppearance: 'dayAndTime' }, condition: (data) => Boolean(data?.uitgenodigdOp) },
-    },
     {
       name: 'email',
       label: 'E-mailadres (uit de buurtpas)',
