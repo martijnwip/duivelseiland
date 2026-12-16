@@ -234,6 +234,8 @@ Uitzondering: **Vaklui** heeft `naam`, `vakken` (één of meer tags uit de colle
 
 Server components gebruiken de Payload Local API (`getPayload({ config })`), geen fetch naar de eigen REST-API. Pagina's zijn statisch met revalidatie; een Payload `afterChange`-hook roept `revalidatePath` aan, zodat een publicatie direct zichtbaar is.
 
+Een script (seed, publiceren) draait buiten Next.js; daar werkt `revalidatePath` niet. De hooks onthouden dan dat de site ververst moet worden, en `getClient()` uit `scripts/lib/payload-client.ts` vraagt de site bij het afsluiten één keer om te verversen: `POST /api/site-verversen` op `NEXT_PUBLIC_SERVER_URL`, ondertekend met `PAYLOAD_SECRET` (`src/lib/siteVerversen/`). Een nieuw script gebruikt dus `getClient()`, niet zelf `getPayload`. Is de site niet bereikbaar (lokaal draait hij niet), dan geeft het script alleen een melding.
+
 ## Git worktrees
 
 Voor parallel werken aan meerdere branches (bv. losse agent-sessies) zonder steeds te hoeven stashen: `scripts/wt-new.sh` en `scripts/wt-remove.sh`. Los van `package.json`, rechtstreeks draaien.
@@ -295,7 +297,7 @@ Eén foto in het verhaal vervangen door een andere Beeldbank-foto, zonder de res
 
 ```bash
 bun run foto:vervang <oude-beeldbank-link> <nieuwe-beeldbank-link>
-bun run foto:vervang:prod <oude-beeldbank-link> <nieuwe-beeldbank-link>  # daarna het verhaal 1x opslaan in /admin
+bun run foto:vervang:prod <oude-beeldbank-link> <nieuwe-beeldbank-link>
 ```
 
 ## Buurtpas

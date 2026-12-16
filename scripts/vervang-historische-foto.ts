@@ -7,6 +7,7 @@
  *   bun run foto:vervang:prod <oude-beeldbank-link> <nieuwe-beeldbank-link>
  */
 import { getClient } from './lib/payload-client';
+import { markeerVoorVerversen } from '../src/lib/siteVerversen';
 import { fetchBeeldbankMetadata } from '../src/lib/beeldbank';
 
 const [oudeLink, nieuweLink] = process.argv.slice(2);
@@ -88,7 +89,8 @@ async function run() {
   });
 
   console.log(`[vervang-foto] ${aantal} verwijzing(en) vervangen: id ${oud.id} → ${nieuw.id}.`);
-  console.log('[vervang-foto] op productie: sla het Geschiedenisverhaal één keer op in /admin, dan wordt /geschiedenis ververst.');
+  // De hooks staan hier uit (context); de site wordt bij het afsluiten ververst (scripts/lib/payload-client.ts).
+  markeerVoorVerversen();
   process.exit(0);
 }
 
