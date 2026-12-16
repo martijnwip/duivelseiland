@@ -234,7 +234,7 @@ Uitzondering: **Vaklui** heeft `naam`, `vakken` (één of meer tags uit de colle
 
 Server components gebruiken de Payload Local API (`getPayload({ config })`), geen fetch naar de eigen REST-API. Pagina's zijn statisch met revalidatie; een Payload `afterChange`-hook roept `revalidatePath` aan, zodat een publicatie direct zichtbaar is.
 
-Een script (seed, publiceren) draait buiten Next.js; daar werkt `revalidatePath` niet. De hooks onthouden dan dat de site ververst moet worden, en `getClient()` uit `scripts/lib/payload-client.ts` vraagt de site bij het afsluiten één keer om te verversen: `POST /api/site-verversen` op `NEXT_PUBLIC_SERVER_URL`, ondertekend met `PAYLOAD_SECRET` (`src/lib/siteVerversen/`). Een nieuw script gebruikt dus `getClient()`, niet zelf `getPayload`. Is de site niet bereikbaar (lokaal draait hij niet), dan geeft het script alleen een melding.
+Een script (seed, publiceren) draait buiten Next.js; daar werkt `revalidatePath` niet. De hooks onthouden dan dat de site ververst moet worden, en `getClient()` uit `scripts/lib/payload-client.ts` vraagt de site bij het afsluiten één keer om te verversen: `POST /api/site-verversen` op `NEXT_PUBLIC_SERVER_URL`, ondertekend met het databasetoken (`TURSO_AUTH_TOKEN`; lokaal zonder token `PAYLOAD_SECRET`), want geheimen van het type Secret zoals `PAYLOAD_SECRET` komen niet mee met `vercel env pull` (`src/lib/siteVerversen/`). Een nieuw script gebruikt dus `getClient()`, niet zelf `getPayload`. Is de site niet bereikbaar (lokaal draait hij niet), dan geeft het script alleen een melding.
 
 ## Git worktrees
 
