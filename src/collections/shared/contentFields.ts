@@ -31,7 +31,7 @@ export const authorField: Field = {
  * Common field shape shared by every content collection (Nieuws, Agenda,
  * Interviews, Geschiedenis, Duivelse Kunst, Praktische info). Vaklui heeft eigen velden.
  */
-export const contentFields = (): Field[] => [
+export const contentFields = ({ afbeeldingPerTaal = false }: { afbeeldingPerTaal?: boolean } = {}): Field[] => [
   {
     name: 'title',
     type: 'text',
@@ -64,5 +64,10 @@ export const contentFields = (): Field[] => [
     name: 'image',
     type: 'upload',
     relationTo: 'media',
+    // Per taal, bv. een poster met Nederlandse en een met Engelse tekst. Leeg in het Engels = de Nederlandse
+    // afbeelding (localization.fallback).
+    ...(afbeeldingPerTaal
+      ? { localized: true, admin: { description: 'Per taal. Leeg laten in het Engels toont de Nederlandse afbeelding.' } }
+      : {}),
   },
 ];

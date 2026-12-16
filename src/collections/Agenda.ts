@@ -22,7 +22,7 @@ export const Agenda: CollectionConfig = {
     afterDelete: [revalidateContentAfterDelete],
   },
   fields: [
-    ...contentFields(),
+    ...contentFields({ afbeeldingPerTaal: true }),
     {
       // Gezet bij goedkeuring van een activiteit (src/lib/activiteiten/agenda.ts). Alleen agenda-items mét koppeling tonen
       // een aanmeldknop naar de activiteit (docs/brief-activiteiten.md, flow 7).
