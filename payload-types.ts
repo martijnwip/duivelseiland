@@ -344,6 +344,9 @@ export interface Agenda {
     [k: string]: unknown;
   } | null;
   date?: string | null;
+  /**
+   * Per taal. Leeg laten in het Engels toont de Nederlandse afbeelding.
+   */
   image?: (number | null) | Media;
   /**
    * Optioneel. Gekoppelde buurtactiviteit; bezoekers kunnen zich dan via dit agenda-item aanmelden.

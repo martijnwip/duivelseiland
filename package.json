@@ -30,6 +30,8 @@
     "seed:oud-en-nieuw:prod": "bun --env-file=.env.production.local run scripts/seed-nieuws-oud-en-nieuw-museumplein.ts",
     "seed:agenda-oud-en-nieuw": "bun run scripts/seed-agenda-oud-en-nieuw-museumplein.ts",
     "seed:agenda-oud-en-nieuw:prod": "bun --env-file=.env.production.local run scripts/seed-agenda-oud-en-nieuw-museumplein.ts",
+    "seed:agenda-nieuwjaarsborrel": "bun run scripts/seed-agenda-nieuwjaarsborrel.ts",
+    "seed:agenda-nieuwjaarsborrel:prod": "bun --env-file=.env.production.local run scripts/seed-agenda-nieuwjaarsborrel.ts",
     "seed:agenda-kleding-inzamelen": "bun run scripts/seed-agenda-kleding-inzamelen.ts",
     "seed:agenda-kleding-inzamelen:prod": "bun --env-file=.env.production.local run scripts/seed-agenda-kleding-inzamelen.ts",
     "foto:vervang":"bun run scripts/vervang-historische-foto.ts",

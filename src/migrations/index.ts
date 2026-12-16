@@ -46,6 +46,7 @@ import * as migration_20261108_124658_media_object_key from './20261108_124658_m
 import * as migration_20261117_113232_payload_3_93_locales_index from './20261117_113232_payload_3_93_locales_index';
 import * as migration_20261122_102400_in_memoriam from './20261122_102400_in_memoriam';
 import * as migration_20261207_171026_whatsapp_adres from './20261207_171026_whatsapp_adres';
+import * as migration_20261216_153755_agenda_afbeelding_per_taal from './20261216_153755_agenda_afbeelding_per_taal';
 
 export const migrations = [
   {
@@ -286,6 +287,11 @@ export const migrations = [
   {
     up: migration_20261207_171026_whatsapp_adres.up,
     down: migration_20261207_171026_whatsapp_adres.down,
-    name: '20261207_171026_whatsapp_adres'
+    name: '20261207_171026_whatsapp_adres',
+  },
+  {
+    up: migration_20261216_153755_agenda_afbeelding_per_taal.up,
+    down: migration_20261216_153755_agenda_afbeelding_per_taal.down,
+    name: '20261216_153755_agenda_afbeelding_per_taal'
   },
 ];

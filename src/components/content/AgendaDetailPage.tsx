@@ -70,7 +70,9 @@ export async function AgendaDetailPage({
   }
 
   const image = typeof doc.image === 'object' && doc.image !== null ? doc.image : null;
-  const imageUrl = image?.sizes?.hero?.url ?? image?.url ?? null;
+  // Een staande afbeelding (bv. een poster) niet in het liggende hero-formaat persen: dat snijdt hem bij.
+  const staand = Boolean(image?.width && image?.height && image.height > image.width);
+  const imageUrl = (staand ? null : image?.sizes?.hero?.url) ?? image?.url ?? null;
 
   const recurrenceFields = doc as typeof doc & AgendaRecurrenceFields;
   const effectiveDate = getAgendaEffectiveDate(recurrenceFields);
@@ -120,7 +122,11 @@ export async function AgendaDetailPage({
 
       {imageUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={imageUrl} alt={image?.alt ?? ''} className="mt-6 w-full rounded-lg object-cover" />
+        <img
+          src={imageUrl}
+          alt={image?.alt ?? ''}
+          className={staand ? 'mx-auto mt-6 w-full max-w-md rounded-lg' : 'mt-6 w-full rounded-lg object-cover'}
+        />
       ) : null}
 
       {richFields.intro ? <p className="mt-6 text-lg leading-[1.4] text-text">{richFields.intro}</p> : null}
