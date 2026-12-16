@@ -1,17 +1,12 @@
-import { revalidatePath } from 'next/cache';
+import { ververs } from '../../lib/siteVerversen';
 import { routing } from '../../i18n/routing';
 
 /**
- * revalidatePath needs an active Next.js request context (works from
- * /admin and /api), which isn't present when the Local API is invoked
- * from a standalone script (e.g. scripts/seed-hero-slides.ts).
+ * revalidatePath werkt alleen in een Next.js-request (/admin, /api). Vanuit een script (bv.
+ * scripts/seed-hero-slides.ts) ververst het script de site na afloop (src/lib/siteVerversen).
  */
 export function revalidateHome() {
-  try {
-    for (const locale of routing.locales) {
-      revalidatePath(locale === routing.defaultLocale ? '/' : `/${locale}`);
-    }
-  } catch {
-    // Not running inside a Next.js request — nothing to revalidate.
+  for (const locale of routing.locales) {
+    ververs(locale === routing.defaultLocale ? '/' : `/${locale}`);
   }
 }

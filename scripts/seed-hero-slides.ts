@@ -1,12 +1,11 @@
-import { getPayload } from 'payload';
-import config from '../src/payload.config';
+import { getClient } from './lib/payload-client';
 import fs from 'fs/promises';
 import path from 'path';
 
 const slidesDir = path.join(import.meta.dirname, '..', 'slides');
 
 async function run() {
-  const payload = await getPayload({ config });
+  const payload = await getClient();
 
   const files = (await fs.readdir(slidesDir)).filter((file) => file.toLowerCase().endsWith('.jpg'));
 
