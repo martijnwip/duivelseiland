@@ -1,5 +1,6 @@
 'use server';
 
+import { meet } from '@/lib/meten';
 import { getPayload } from 'payload';
 import config from '@payload-config';
 import { sendNieuwsbriefMail, type NieuwsbriefMailKind } from '@/lib/nieuwsbrief/mail';
@@ -73,7 +74,10 @@ export async function submitNieuwsbrief(_prev: NieuwsbriefFormState, formData: F
       mail = { kind: 'afmelden', token: bestaand.token, locale: bestaand.locale };
     }
 
-    if (mail) await sendNieuwsbriefMail({ to: email, ...mail });
+    if (mail) {
+      await sendNieuwsbriefMail({ to: email, ...mail });
+      await meet(mode === 'aanmelden' ? 'Nieuwsbrief aanmelden' : 'Nieuwsbrief afmelden', { taal: locale });
+    }
     return { status: 'success', mode };
   } catch (error) {
     console.error(`[nieuwsbrief] ${mode} mislukt`, error);

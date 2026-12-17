@@ -1,5 +1,6 @@
 'use server';
 
+import { meet } from '@/lib/meten';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getPayload } from 'payload';
@@ -64,6 +65,7 @@ export async function vraagBuurtpasAan(_prev: BuurtpasFormState, formData: FormD
       context: { geenPromotie: true },
     });
     await sendBuurtpasMail({ to: email, locale, token, terug, metNieuwsbrief });
+    await meet('Buurtpas aangevraagd', { taal: locale, nieuwsbrief: metNieuwsbrief ? 'ja' : 'nee' });
     return { status: 'success' };
   } catch (error) {
     console.error('[buurtpas] aanvragen mislukt', error);

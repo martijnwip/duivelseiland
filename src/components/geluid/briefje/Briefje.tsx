@@ -1,5 +1,7 @@
 'use client';
 
+import { track } from '@vercel/analytics';
+
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { ADVIES_LAWAAI_VANAF, FEEST_ZACHTER_VANAF } from '@/lib/geluid/constants';
 
@@ -276,7 +278,10 @@ export function Briefje({ locale, labels, teksten }: { locale: string; labels: B
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => {
+              track('Afgedrukt', { wat: 'geluid-briefje' });
+              window.print();
+            }}
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border-0 bg-primary px-5 text-[15px] font-semibold text-on-primary hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {labels.print}

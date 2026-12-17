@@ -1,5 +1,6 @@
 'use server';
 
+import { meet } from '@/lib/meten';
 import { redirect } from 'next/navigation';
 import { getPayload } from 'payload';
 import config from '@payload-config';
@@ -66,6 +67,7 @@ export async function plaatsHerinnering(_prev: HerinneringFormState, formData: F
       },
     });
     await meldReactieAanRedactie(payload, herdenking.naam, velden.naam, velden.tekst, reactie.id);
+    await meet('Herinnering geplaatst', { herdenking: herdenking.slug ?? '' });
     return { status: 'success' };
   } catch (error) {
     console.error('[in-memoriam] herinnering plaatsen mislukt', error);

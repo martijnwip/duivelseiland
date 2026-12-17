@@ -1,5 +1,6 @@
 'use server';
 
+import { meet } from '@/lib/meten';
 import { getPayload, type Payload } from 'payload';
 import config from '@payload-config';
 import type { Activiteiten } from '../../../payload-types';
@@ -154,6 +155,7 @@ export async function submitIdee(_prev: IdeeFormState, formData: FormData): Prom
     } else {
       await verstuur(ideeBevestigenMail(velden.email, locale, velden.titel, token));
     }
+    await meet('Idee ingediend', { taal: locale });
     return { status: 'success' };
   } catch (error) {
     console.error('[activiteiten] idee indienen mislukt', error);
@@ -275,6 +277,7 @@ export async function submitInschrijving(_prev: InschrijfFormState, formData: Fo
     } else {
       await verstuur(inschrijvingBevestigenMail(velden.email, locale, t[locale], token));
     }
+    await meet('Inschrijving activiteit', { activiteit: activiteit.slug ?? '', taal: locale });
     return { status: 'success', mode };
   } catch (error) {
     console.error(`[activiteiten] ${mode} mislukt`, error);
