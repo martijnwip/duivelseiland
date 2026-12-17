@@ -63,11 +63,12 @@ function absoluut(url: string | null | undefined) {
   return `${process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'}${url}`;
 }
 
-/** Brede versie (16:9) voor de kaart; anders wat er is. */
+/** Brede versie (16:9) voor de kaart; anders wat er is. Een staande afbeelding (poster) heel, niet bijgesneden. */
 function afbeeldingUrl(image: unknown) {
   if (!image || typeof image !== 'object') return null;
   const media = image as Media;
-  return absoluut(media.sizes?.hero?.url ?? media.url ?? media.sizes?.thumbnail?.url);
+  const staand = Boolean(media.width && media.height && media.height > media.width);
+  return absoluut((staand ? null : media.sizes?.hero?.url) ?? media.url ?? media.sizes?.thumbnail?.url);
 }
 
 function kort(tekst: string, max = 220) {
@@ -112,7 +113,7 @@ const uploadConverter: HTMLConverters['upload'] = ({ node }) => {
   const media = (node as { value?: unknown; fields?: { alt?: string } }).value;
   if (!media || typeof media !== 'object') return '';
   const doc = media as Media;
-  const url = absoluut(doc.mimeType?.startsWith('image') ? (doc.sizes?.hero?.url ?? doc.url) : doc.url);
+  const url = doc.mimeType?.startsWith('image') ? afbeeldingUrl(doc) : absoluut(doc.url);
   if (!url) return '';
   if (!doc.mimeType?.startsWith('image')) {
     return `<p><a href="${escapeHtml(url)}">${escapeHtml(doc.filename ?? url)}</a></p>`;
