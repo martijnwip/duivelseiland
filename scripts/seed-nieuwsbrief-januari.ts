@@ -20,6 +20,8 @@ type Tekst = Record<Locale, string>;
 const SITE = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/$/, '');
 const url = (locale: Locale, pad: string) => `${SITE}${locale === 'en' ? '/en' : ''}${pad}`;
 
+const MAIL = 'duiveltjes@proton.me';
+
 // ---- Lexical ----
 const base = { format: '' as const, indent: 0, version: 1, direction: 'ltr' as const };
 const text = (t: string, format = 0) => ({ type: 'text', detail: 0, format, mode: 'normal', style: '', text: t, version: 1 });
@@ -66,12 +68,13 @@ const intro = (poster: Record<Locale, number>) => ({
   nl: richText([
     kop('Nieuwjaarsborreltje op 3 januari'),
     p(
-      'Het jaar zit erop, en dat vieren we samen. Op ',
+      'Je buurtgenoten Marie Claire en Nathalie lijkt het leuk om samen te proosten op een nieuw Duivels jaar. Op ',
       vet('zondag 3 januari van 15.00 tot 17.00 uur'),
-      ' is er een nieuwjaarsborreltje op het plantsoen aan het Roelof Hartplein. Neem iets warms mee om te delen: oliebollen, een thermos met glühwein of warme chocomel, erwtensoep of cinnamon swirls. Iedereen uit de buurt is welkom. ',
+      ' is er een nieuwjaarsborreltje op het plantsoen aan het Roelof Hartplein. Neem iets warms mee om te delen: oliebollen, een thermos met glühwein of warme chocomel, erwtensoep of cinnamon swirls, en je eigen glas of beker. Iedereen uit de buurt is welkom. ',
       link(url('nl', '/agenda/nieuwjaarsborreltje'), 'Meer informatie'),
       '.',
     ),
+    p('Heb je vragen? Mail ', link(`mailto:${MAIL}`, MAIL), '.'),
     afbeelding(poster.nl),
     kop('Oud & Nieuw op het Museumplein'),
     p(
@@ -94,12 +97,13 @@ const intro = (poster: Record<Locale, number>) => ({
   en: richText([
     kop('New Year’s drinks on 3 January'),
     p(
-      'The year is nearly over, so let’s celebrate together. On ',
+      'Your neighbours Marie Claire and Nathalie would love to raise a glass with you to a new Duivels year. On ',
       vet('Sunday 3 January from 15:00 to 17:00'),
-      ' there are New Year’s drinks on the green at Roelof Hartplein. Bring something warm to share: oliebollen, a thermos of mulled wine or hot chocolate, pea soup or cinnamon swirls. Everyone from the neighbourhood is welcome. ',
+      ' there are New Year’s drinks on the green at Roelof Hartplein. Bring something warm to share: oliebollen, a thermos of mulled wine or hot chocolate, pea soup or cinnamon swirls, and your own glass or mug. Everyone from the neighbourhood is welcome. ',
       link(url('en', '/agenda/nieuwjaarsborreltje'), 'More information'),
       '.',
     ),
+    p('Any questions? Email ', link(`mailto:${MAIL}`, MAIL), '.'),
     afbeelding(poster.en),
     kop('New Year’s Eve on Museumplein'),
     p(
