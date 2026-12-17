@@ -84,7 +84,7 @@ export async function InstructieKaart({ locale }: { locale: string }) {
             text={t('share.shareText')}
             label={t('share.button')}
           />
-          <PrintButton label={t('print')} />
+          <PrintButton label={t('print')} wat="afval-instructiekaart" />
         </div>
       </div>
 

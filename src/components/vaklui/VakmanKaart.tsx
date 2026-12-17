@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MeetLink } from '@/components/analytics/MeetLink';
 import { getTranslations } from 'next-intl/server';
 import type { Vakken, Vaklui } from '../../../payload-types';
 import { SlotIcoon } from '@/components/buurtpas/BuurtpasSlot';
@@ -81,6 +82,8 @@ export async function VakmanKaart({ vakman, locale, kopId }: { vakman: KaartGege
   const pad = vakman.slug ? vakmanPad(locale, vakman.slug) : null;
   // Alleen bij een mobiel nummer; `telefoon` is er alleen als de bezoeker het mag zien, dus de link (met nummer) ook.
   const whatsapp = isNlMobielNummer(vakman.telefoon) ? buildWhatsAppLink(vakman.telefoon, t('whatsappBericht')) : null;
+  // Voor Web Analytics: de slug (staat al in de URL), nooit het telefoonnummer.
+  const meetNaam = vakman.slug ?? vakman.naam;
   const naamCls = 'm-0 font-heading text-lg leading-[1.25] font-semibold break-words text-text';
 
   return (
@@ -139,14 +142,21 @@ export async function VakmanKaart({ vakman, locale, kopId }: { vakman: KaartGege
         <div className="mt-auto flex flex-col items-start gap-2">
           {vakman.telefoon ? (
             <div className="flex flex-wrap gap-2">
-              <a href={`tel:${vakman.telefoon.replace(/[^0-9+]/g, '')}`} className={`${knopCls} bg-primary text-on-primary hover:bg-primary-hover`}>
+              <MeetLink
+                href={`tel:${vakman.telefoon.replace(/[^0-9+]/g, '')}`}
+                event="Vakman contact"
+                eigenschappen={{ via: 'bellen', vakman: meetNaam }}
+                className={`${knopCls} bg-primary text-on-primary hover:bg-primary-hover`}
+              >
                 <TelefoonIcoon />
                 <span className="sr-only">{t('telefoon')}: </span>
                 {vakman.telefoon}
-              </a>
+              </MeetLink>
               {whatsapp ? (
-                <a
+                <MeetLink
                   href={whatsapp}
+                  event="Vakman contact"
+                  eigenschappen={{ via: 'whatsapp', vakman: meetNaam }}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t('whatsappLabel', { naam: vakman.naam })}
@@ -154,7 +164,7 @@ export async function VakmanKaart({ vakman, locale, kopId }: { vakman: KaartGege
                 >
                   <WhatsAppIcon className="size-4" />
                   WhatsApp
-                </a>
+                </MeetLink>
               ) : null}
             </div>
           ) : null}
@@ -165,8 +175,10 @@ export async function VakmanKaart({ vakman, locale, kopId }: { vakman: KaartGege
             </span>
           ) : null}
           {vakman.website ? (
-            <a
+            <MeetLink
               href={vakman.website}
+              event="Vakman contact"
+              eigenschappen={{ via: 'website', vakman: meetNaam }}
               target="_blank"
               rel="noopener noreferrer"
               className={`${knopCls} max-w-full min-w-0 border border-border text-text hover:border-primary hover:text-primary`}
@@ -174,7 +186,7 @@ export async function VakmanKaart({ vakman, locale, kopId }: { vakman: KaartGege
               <WebIcoon />
               <span className="sr-only">{t('website')}: </span>
               <span className="truncate">{zonderProtocol(vakman.website)}</span>
-            </a>
+            </MeetLink>
           ) : null}
         </div>
       ) : null}

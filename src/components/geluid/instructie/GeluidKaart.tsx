@@ -55,7 +55,7 @@ export async function GeluidKaart({ locale }: { locale: string }) {
             text={t('share.shareText')}
             label={t('share.button')}
           />
-          <PrintButton label={t('print')} />
+          <PrintButton label={t('print')} wat="geluid-instructiekaart" />
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 'use server';
 
+import { meet } from '@/lib/meten';
 import { getPayload } from 'payload';
 import config from '@payload-config';
 import { TOKEN_RE, nieuwToken } from '@/lib/nieuwsbrief/token';
@@ -123,6 +124,7 @@ export async function submitVakman(_prev: VakmanFormState, formData: FormData): 
 
     await verstuur(vakmanOntvangenMail(email, locale, velden.naam, token));
     await meldNieuweVakmanAanRedactie(payload, velden.naam, vakman.id);
+    await meet('Vakman aangemeld', { taal: locale });
     return { status: 'success' };
   } catch (error) {
     console.error('[vaklui] aanmelden mislukt', error);

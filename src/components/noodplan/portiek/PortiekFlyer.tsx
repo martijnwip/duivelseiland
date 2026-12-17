@@ -40,7 +40,7 @@ export async function PortiekFlyer({ locale }: { locale: string }) {
           >
             <span aria-hidden>←</span> {t('back')}
           </Link>
-          <PrintButton label={t('print')} />
+          <PrintButton label={t('print')} wat="noodplan-portiekflyer" />
         </div>
         <h1 className="m-0 text-[38px] leading-[1.05] font-bold text-text xl:text-[56px]">{t('heading')}</h1>
         <p className="m-0 max-w-[680px] text-[17px] leading-[1.5] text-text">{t('intro')}</p>

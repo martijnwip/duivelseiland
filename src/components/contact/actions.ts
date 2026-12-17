@@ -1,5 +1,6 @@
 'use server';
 
+import { meet } from '@/lib/meten';
 import { getPayload } from 'payload';
 import config from '@payload-config';
 import { EMAIL_RE } from '@/lib/nieuwsbrief/token';
@@ -54,6 +55,7 @@ export async function submitContact(_prev: ContactFormState, formData: FormData)
       bericht: velden.bericht,
       locale,
     });
+    await meet('Contactbericht', { soort: velden.soort, taal: locale });
     return { status: 'success' };
   } catch (error) {
     console.error('[contact] versturen mislukt', error);

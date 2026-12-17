@@ -1,5 +1,6 @@
 'use server';
 
+import { meet } from '@/lib/meten';
 import { getPayload } from 'payload';
 import config from '@payload-config';
 import { buurtpasAdres } from '@/lib/buurtpas/toegang';
@@ -70,6 +71,7 @@ export async function submitWhatsapp(_prev: WhatsappFormState, formData: FormDat
 
     const aanmelding = await payload.create({ collection: 'whatsapp-aanmeldingen', data: { ...data, email, status: 'aangemeld' } });
     await meldWhatsappAanRedactie(payload, velden.naam, groepen, aanmelding.id);
+    await meet('WhatsApp-groep aangemeld', { groepen: groepen.join(','), taal: locale });
     return { status: 'success' };
   } catch (error) {
     console.error('[whatsapp] aanmelden mislukt', error);

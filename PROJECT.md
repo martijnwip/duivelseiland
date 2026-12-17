@@ -507,6 +507,24 @@ Een nieuwe collectie met detailpagina's voeg je toe aan `src/lib/deelinfo.ts` en
 
 Code: `src/components/deel/deelKaart.tsx` (de kaart), `paginaAfbeelding.ts` (vaste pagina's), `deelAfbeelding.tsx` (items), `src/lib/deelinfo.ts` (gegevens van items).
 
+## Web Analytics en firewall (Vercel Pro)
+
+**Eigen events** in Web Analytics (alleen productie, geen cookies, nooit persoonsgegevens als eigenschap):
+
+| Event | Waar | Eigenschappen |
+| --- | --- | --- |
+| Buurtpas aangevraagd, Nieuwsbrief aanmelden / afmelden, Contactbericht, Idee ingediend, Inschrijving activiteit, Vakman aangemeld, WhatsApp-groep aangemeld, Herinnering geplaatst | server actions, na een geslaagde inzending (niet bij de stille "gelukt" van de spamwering) | `taal`, en waar nuttig `soort`, `groepen`, `activiteit`, `herdenking` (slugs) |
+| Vakman contact | klik op bellen, WhatsApp of website op `/vaklui` | `via`, `vakman` (slug) |
+| Afgedrukt | printknop van instructiekaarten, geluidsbriefje, koelkastkaart, portiekflyer | `wat` |
+
+Server: `meet()` uit `src/lib/meten.ts`. Client: `track()` uit `@vercel/analytics`, of `<MeetLink>` (`src/components/analytics/`) voor een link in een server component.
+
+**Firewall (WAF).** Elk formulier stuurt mail via Resend (100 per dag). Wie een formulier volspamt, gebruikt dat tegoed op, en dan komen inloglinks en bevestigingen niet meer aan. Daarom staan er limieten per IP-adres in de Vercel-firewall (niet in de code; `vercel firewall rules list --expand`):
+- *Formulieren (server actions)*: POST met een `next-action`-header, buiten `/admin`: 30 per 10 minuten.
+- *Inloglink aanvragen*: POST op `/api/auth/sign-in/magic-link`: 5 per 10 minuten.
+
+Een nieuwe regel begint met de actie `log`; pas na een paar dagen verkeer bekijken (Firewall → Traffic) gaat hij op `rate_limit`.
+
 ## Kosten
 
-Vercel Hobby, Turso Free en Vercel Blob Free volstaan voor deze omvang. Enige aandachtspunt: Blob-opslag en bandbreedte bij veel grote foto's; afbeeldingen bij upload verkleinen via Payload's `imageSizes`.
+Vercel Pro (sinds december 2026), Turso Free en Vercel Blob Free. Zet bij Vercel een bestedingslimiet (Spend Management), want Pro rekent extra verbruik door. Enige aandachtspunt: Blob-opslag en bandbreedte bij veel grote foto's; afbeeldingen bij upload verkleinen via Payload's `imageSizes`.
